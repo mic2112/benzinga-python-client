@@ -1,0 +1,55 @@
+{
+  "description": "Schema for sentiment analysis output from OpenAI",
+  "type": "object",
+  "properties": {
+    "primary_stock": {
+      "type": "string",
+      "description": "The main stock ticker symbol that this news article primarily affects (e.g., 'AAPL', 'TSLA')"
+    },
+    "sentiment": {
+      "type": "string",
+      "enum": ["rise", "fall", "neutral"],
+      "description": "Predicted price movement direction for the primary stock based on this news"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence level of the sentiment prediction (0.0 to 1.0)"
+    },
+    "related_stocks": {
+      "type": "array",
+      "description": "List of other stocks that may be impacted by this news",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "Stock ticker symbol"
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": ["rise", "fall", "neutral"],
+            "description": "Predicted price movement direction for this related stock"
+          },
+          "reasoning": {
+            "type": "string",
+            "description": "Brief explanation of why this stock is affected"
+          }
+        },
+        "required": ["ticker", "sentiment", "reasoning"]
+      }
+    },
+    "reasoning": {
+      "type": "string",
+      "description": "Explanation of the sentiment analysis and key factors influencing the prediction"
+    },
+    "time_of_effect": {
+      "type": "string",
+      "enum": ["immediate", "short_term", "medium_term", "long_term"],
+      "description": "Estimated time frame for when this news will affect the stock price. 'immediate' = within hours/days, 'short_term' = days to weeks, 'medium_term' = weeks to months, 'long_term' = months to years"
+    }
+  },
+  "required": ["primary_stock", "sentiment", "confidence", "reasoning", "related_stocks", "time_of_effect"]
+}
+

@@ -1,0 +1,33 @@
+[tool.poetry]
+name = "benzinga"
+version = "1.21"
+description = "Python Client Library for Benzinga Data"
+authors = ["Benzinga Developers <dev@benzinga.com>"]
+readme = "README.md"
+license = "MIT"
+homepage = "https://github.com/Benzinga/benzinga-python-client"
+repository = "https://github.com/Benzinga/benzinga-python-client"
+keywords = ["benzinga", "finance", "stocks", "news", "api", "financial-data"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+requests = "*"
+structlog = "*"
+urllib3 = ">=1.26.0,<3.0.0"
+beautifulsoup4 = ">=4.9.0"
+openai = "*"
+
+[tool.poetry.group.dev.dependencies]
+python-dotenv = "*"
+pytest = "*"
+pytest-cov = "*"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+

@@ -4,3 +4,11 @@ __pychache__
 dist/
 build/
 .env
+
+# Poetry
+poetry.lock
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/

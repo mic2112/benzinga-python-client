@@ -12,7 +12,8 @@ setuptools.setup(
         packages=["benzinga"],
         install_requires=['requests',
                           "structlog",
-                          "urllib3>=1.26.0,<3.0.0"],
+                          "urllib3>=1.26.0,<3.0.0",
+                          "beautifulsoup4>=4.9.0"],
         long_description = long_description,
         long_description_content_type="text/markdown",
         classifiers=[
