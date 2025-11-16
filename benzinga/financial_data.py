@@ -1,6 +1,7 @@
 import requests
 import json
 import datetime as dt
+import urllib.parse
 from .param_check import Param_Check
 from .benzinga_errors import (
     TokenAuthenticationError,
